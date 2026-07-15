@@ -1,2 +1,3 @@
 # Expense-Tracker-
 Calculate and store your total expenses.
+Enter your expenses one-by-one into the database and it will sote and calculate your total expenses for the entered values. In order to start calculating the toal just hit the "ENTER" key on your keyboard and let the code work its magic....
