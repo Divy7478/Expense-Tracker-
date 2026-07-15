@@ -1,0 +1,46 @@
+import sqlite3
+
+
+def expense():
+    db_path = "expenses.db"
+    try:
+        conn = sqlite3.connect(db_path)
+        cursor = conn.cursor()
+
+        cursor.execute(
+            "CREATE TABLE IF NOT EXISTS expenses (id INTEGER PRIMARY KEY AUTOINCREMENT, amount REAL NOT NULL)"
+        )
+
+        print("Enter expense amounts one by one. Press Enter on a blank line to finish.")
+
+        total_spent = 0.0
+        while True:
+            user_input = input("Expense amount: ").strip()
+            if user_input == "":
+                break
+
+            try:
+                amount = float(user_input)
+                if amount < 0:
+                    print("Please enter a positive number.")
+                    continue
+
+                cursor.execute("INSERT INTO expenses (amount) VALUES (?)", (amount,))
+                total_spent += amount
+            except ValueError:
+                print("Invalid amount. Please enter a numeric value.")
+
+        conn.commit()
+        print(f"Total Spent: {total_spent:.2f}")
+
+    except sqlite3.Error as db_err:
+        print(f"Database error: {db_err}")
+    except Exception as err:
+        print(f"An error occurred: {err}")
+    finally:
+        if 'conn' in locals():
+            conn.close()
+
+
+if __name__ == "__main__":
+    expense()
